@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-origin-rvc-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-origin-rvc-check-hero-en-light.webp" width="100%" alt="dsh-origin-rvc-check: the plugin name and two value lines on the left; on the right an RVC balance — left pan FOB − VNM = 400 − 180 = 220, right pan declared RVC × FOB = 70% × 400 = 280, a 15.00 percentage-point gap above the 0.50 tolerance; below it the OR-002 finding strip and issues[] 1 / skipped[] 2, with the verdict left to the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-light.webp" width="100%" alt="dsh-origin-rvc-check: the plugin name and two value lines on the left; on the right an RVC balance — left pan FOB − VNM = 400 − 180 = 220, right pan declared RVC × FOB = 70% × 400 = 280, a 15.00 percentage-point gap above the 0.50 tolerance; below it the OR-002 finding strip and issues[] 1 / skipped[] 2, with the verdict left to the reviewer">
 </picture>
 
 # dsh-origin-rvc-check
@@ -43,8 +43,8 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 `dsh-origin-rvc-check` reads one origin determination register — the agreement header plus one row per material — and checks that register's own arithmetic: that the agreement and product are declared, that regional value content equals (FOB − non-originating value) ÷ FOB × 100, that RVC meets the threshold you configure, that every material states its origin, that the origin criterion comes from your agreement's vocabulary, that material numbers are unique, and that no unreplaced placeholder survives in the description. You hand over the source material (a table, register or document; Excel can be converted to JSON/YAML first, in chat if the platform supports it), and it returns a list of what is inconsistent, where, and what to fix. It makes no compliance verdict and assigns no liability, replaces no reviewer, and never modifies the original.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-origin-rvc-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check structure: the 2026.1 rule pack with seven rules (OR-001…OR-007) and their run status; the left card is the read-only register (RCEP, FOB 400, row 1 declared RVC 70.00); the centre formula gate recomputes netValue ÷ FOB × 100 = 55.00, a 15.00 gap over the 0.50 tolerance, while threshold 0 leaves OR-003 in skipped; the right card is the load-time severity staircase (derived-from-principle ≤ warn); the bottom band is issues[] 1 and skipped[] 2 (OR-003 threshold, OR-005 vocabulary unset), with the verdict left to the reviewer">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check structure: the 2026.1 rule pack with seven rules (OR-001…OR-007) and their run status; the left card is the read-only register (RCEP, FOB 400, row 1 declared RVC 70.00); the centre formula gate recomputes netValue ÷ FOB × 100 = 55.00, a 15.00 gap over the 0.50 tolerance, while threshold 0 leaves OR-003 in skipped; the right card is the load-time severity staircase (derived-from-principle ≤ warn); the bottom band is issues[] 1 and skipped[] 2 (OR-003 threshold, OR-005 vocabulary unset), with the verdict left to the reviewer">
 </picture>
 
 ## Three-step setup
@@ -121,7 +121,7 @@ origin register (agreement · product · material rows) ──origin_rvc_check�
 
 ### Examples
 
-![dsh-origin-rvc-check: real terminal run](docs/assets/dsh-origin-rvc-check-demo.gif)
+![dsh-origin-rvc-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
