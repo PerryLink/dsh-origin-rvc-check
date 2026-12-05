@@ -11,7 +11,9 @@
 
 Um verificador de DeepSeek Harness para pessoal de certificados de origem e alfândegas: o pacote de regras nunca inventa uma citação, apenas enumera as diferenças que o próprio registo permite decidir mecanicamente, não emite juízo de conformidade nem atribui responsabilidade, e nunca altera o original.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness.
+
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
