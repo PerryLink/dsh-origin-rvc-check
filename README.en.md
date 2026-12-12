@@ -7,13 +7,13 @@
 
 # dsh-origin-rvc-check
 
-Current version `0.2.15`.
+Current version `0.2.16`.
 
 **Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.**
 
 A DeepSeek Harness checker for origin-certificate and customs staff: the rule pack never fabricates a citation, it reports only the differences the register itself can mechanically decide, it makes no compliance verdict and assigns no liability, and it never modifies the original.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
