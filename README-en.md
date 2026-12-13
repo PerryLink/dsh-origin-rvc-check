@@ -7,7 +7,7 @@
 
 # dsh-origin-rvc-check
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -121,9 +121,9 @@ origin register (agreement · product · material rows) ──origin_rvc_check�
 
 ### Examples
 
-![dsh-origin-rvc-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-demo.gif)
+![dsh-origin-rvc-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
