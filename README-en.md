@@ -7,7 +7,7 @@
 
 # dsh-origin-rvc-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -283,6 +283,15 @@ locally configured check from being `error`.
 
 The boundaries confirmed by the verification pass, and the conclusions it deliberately did **not** draw, are in
 `rules/evidence/`.
+
+## What it does not do
+
+- **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not decide whether goods qualify as originating, are eligible for a preferential rate, have a valid origin declaration, or whether origin circumvention occurred. The conclusion stays with origin and customs professionals.
+- **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
+- **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 7 rules, OR-001–OR-007; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. It checks arithmetic only, against the FOB, non-originating material value, and threshold the register states; it does not determine customs value, examine certificates of origin, or decide whether an agreement applies.
+- **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
+- **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of origin and customs professionals.
 
 ## Compatibility
 

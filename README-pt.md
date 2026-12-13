@@ -7,6 +7,8 @@
 
 # dsh-origin-rvc-check
 
+Versão atual `0.2.20`.
+
 **Verifique linha a linha a aritmética do RVC e os campos declarados de um registo de determinação de origem — e receba uma lista do que é inconsistente, onde e o que corrigir.**
 
 Um verificador de DeepSeek Harness para pessoal de certificados de origem e alfândegas: o pacote de regras nunca inventa uma citação, apenas enumera as diferenças que o próprio registo permite decidir mecanicamente, não emite juízo de conformidade nem atribui responsabilidade, e nunca altera o original.
@@ -260,6 +262,15 @@ Os campos são opcionais na camada de leitura e validados pelo motor de verifica
 Os dados das regras ficam em `rules/origin-rvc-check.yaml`, separados do código. Como as regras de origem são texto de tratado que a verificação não conseguiu obter, as entradas `basis` do pacote dizem-no explicitamente em vez de citar um acordo concreto. O carregador continua a exigir documento, cláusula, trecho e fonte por regra, e continua a proibir que uma verificação derivada de um princípio ou configurada localmente seja declarada `error`.
 
 Os limites verificados e as conclusões deliberadamente **não** afirmadas estão em `rules/evidence/`.
+
+## O que ele não faz
+
+- **Não emite juízos de fato.** Apenas enumera as divergências que consegue apontar dentro do material e a base que cita; não dita conformidade, não atribui responsabilidade nem substitui o revisor. Não decide se as mercadorias cumprem a origem, se são elegíveis para uma taxa preferencial, se a declaração de origem é válida ou se houve elisão de origem. A conclusão fica com profissionais de origem e alfândega.
+- **Não acede à rede, não chama nenhum modelo nem envia o material.** Toda a verificação acontece localmente (ESM puro, sem pedidos de rede nem telemetria); o material não sai da sua máquina.
+- **Não modifica o material original.** A ferramenta apenas lê o texto que você entrega; o original nunca é escrito, movido ou substituído.
+- **As suas regras cobrem apenas as cláusulas declaradas no pacote de regras.** Este pacote implementa 7 regras, OR-001–OR-007; o que as regras não cobrem não é julgado, um resultado limpo não prova ausência e cada verificação que não pôde ser executada é listada em `skipped` com o motivo. Apenas verifica a aritmética com o FOB, o valor dos materiais não originários e o limite que o registo declara; não determina o valor aduaneiro, não examina certificados de origem nem decide se um acordo é aplicável.
+- **Aceita apenas entrada JSON/YAML.** Não analisa Excel, Word, PDF ou páginas digitalizadas nem faz OCR; converta primeiro o Excel em JSON/YAML. O que não consegue analisar é relatado como tal, nunca adivinhado.
+- **Não promete substituir o juízo profissional.** Uma lista `issues` vazia não equivale a aprovação; leia `issues` junto com `skipped` e aplique o juízo de profissionais de origem e alfândega.
 
 ## Compatibilidade
 

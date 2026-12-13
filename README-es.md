@@ -7,6 +7,8 @@
 
 # dsh-origin-rvc-check
 
+Versión actual `0.2.20`.
+
 **Verifique línea por línea la aritmética del RVC y los campos declarados de un registro de determinación de origen — y reciba una lista de qué es inconsistente, dónde y qué corregir.**
 
 Un verificador de DeepSeek Harness para personal de certificados de origen y aduanas: el paquete de reglas nunca inventa una cita, solo enumera las diferencias que el propio registro permite decidir mecánicamente, no emite juicio de cumplimiento ni atribuye responsabilidad, y nunca modifica el original.
@@ -260,6 +262,15 @@ Los campos son opcionales en la capa de lectura y los valida el motor de comprob
 Los datos de las reglas están en `rules/origin-rvc-check.yaml`, separados del código. Como las reglas de origen son texto de tratado que la verificación no pudo obtener, las entradas `basis` del paquete lo dicen explícitamente en lugar de citar un acuerdo concreto. El cargador sigue exigiendo documento, cláusula, extracto y fuente por regla, y sigue prohibiendo que una comprobación derivada de un principio o configurada localmente se declare `error`.
 
 Los límites verificados y las conclusiones deliberadamente **no** afirmadas están en `rules/evidence/`.
+
+## Lo que no hace
+
+- **No emite juicios de hecho.** Solo enumera las divergencias que puede señalar dentro del material y la base que cita; no dicta cumplimiento, no atribuye responsabilidad ni sustituye al revisor. No decide si las mercancías cumplen el origen, si pueden acogerse a un tipo preferencial, si la declaración de origen es válida o si ha habido elusión de origen. La conclusión queda en manos de profesionales de origen y aduanas.
+- **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin peticiones de red ni telemetría); el material no sale de su máquina.
+- **No modifica el material original.** La herramienta solo lee el texto que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 7 reglas, OR-001–OR-007; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. Solo comprueba la aritmética con el FOB, el valor de materiales no originarios y el umbral que el registro declara; no determina el valor en aduana, no examina certificados de origen ni decide si un acuerdo es aplicable.
+- **Solo acepta entradas JSON/YAML.** No analiza Excel, Word, PDF ni páginas escaneadas, y no hace OCR; convierta antes el Excel a JSON/YAML. Lo que no puede analizar lo informa como tal, nunca lo adivina.
+- **No promete sustituir el juicio profesional.** Una lista `issues` vacía no equivale a aprobado; lea `issues` junto con `skipped` y aplique el juicio de profesionales de origen y aduanas.
 
 ## Compatibilidad
 
