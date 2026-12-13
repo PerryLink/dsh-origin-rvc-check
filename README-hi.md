@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-light.webp" width="100%" alt="dsh-origin-rvc-check: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर RVC तराज़ू — बायाँ पलड़ा FOB − VNM = 400 − 180 = 220, दायाँ पलड़ा घोषित RVC × FOB = 70% × 400 = 280, 0.50 सहनशीलता से 15.00 प्रतिशत-बिंदु अधिक; नीचे OR-002 की अंतर-पट्टी और issues[] 1 / skipped[] 2, निर्णय समीक्षक के पास">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png" width="100%" alt="dsh-origin-rvc-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में origin_rvc_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>origin_rvc_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में शामिल उद्गम/RVC सामग्री JSON का निरपेक्ष पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (OR-001 warn: [फ़ील्ड agreement] सामग्री के हेडर में agreement नहीं; OR-002, OR-003, OR-005, OR-008 और OR-009 कारण सहित "नहीं चला" में)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-origin-rvc-check
 
-वर्तमान संस्करण `0.2.21`।
+वर्तमान संस्करण `0.2.22`।
 
 **उद्गम-निर्धारण रजिस्टर के RVC अंकगणित और घोषित क्षेत्रों की पंक्ति-दर-पंक्ति जाँच करें — और पाएँ कि क्या असंगत है, कहाँ है और क्या सुधारना है।**
 
@@ -316,6 +315,8 @@ node ../scripts/sync-shared.mjs dsh-origin-rvc-check   # ../_shared से src/s
 ```
 
 प्लगइन **डेटा-चालित** है: `src/model.ts` रजिस्टर का स्वरूप घोषित करता है, साझा किट पढ़ने वाला और जाँच इंजन देता है, और नियम-पैक हर जाँच घोषित करता है। अंतिम कमांड `../_shared` से साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) से प्रोग्रामेटिक रूप में बनती हैं और सुरक्षित रूप से दोबारा चलाई जा सकती हैं। इस प्लगइन में UI नहीं है, इसलिए hero Pillow से बनाया गया RVC तराज़ू है (zh/en × हल्का/गहरा, चार फ़ाइलें) और संरचना-चित्र हाथ से लिखा SVG गणना-बेंच है (हल्का और गहरा संस्करण)।
 

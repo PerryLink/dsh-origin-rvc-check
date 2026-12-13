@@ -1,6 +1,6 @@
 {
   "name": "dsh-origin-rvc-check",
-  "version": "0.2.21",
+  "version": "0.2.22",
   "description": "原产地区域价值成分核对（按 RVC 定义式与门槛核对原产地判定自洽，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],

@@ -12,5 +12,36 @@
     "alt": "Animated dsh-origin-rvc-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-origin-rvc-check real tool-result card: the origin_rvc_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the origin_rvc_check tool result from a fixture session built with the plugin's real output on samples/quickstart/input/OR-001-unsafe.json (1 warn: OR-001, the material header lacks the agreement field; 5 checks not run — OR-002, OR-003, OR-005, OR-008, OR-009). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:00:22.668Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-m/toolview-origin-rvc-20261213/session.v4.jsonl",
+    "session_id": "toolview-origin-rvc-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-m/scripts/capture-real-v3.mjs <token-url-file> toolview-origin-rvc-20261213 origin_rvc_check docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"origin_rvc_check\"]",
+      "card_state_ok": "[data-tool=\"origin_rvc_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"origin_rvc_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"origin_rvc_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"origin_rvc_check\" and the absolute sample path",
+      "output section is the tool's real render() text, starting with \"# dsh-origin-rvc-check 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 1 · 参考 0\", \"## 差异明细\" and \"### warn（1 条）\"",
+      "output contains \"`OR-001` [字段 agreement] 材料表头缺少 agreement\" and the 未执行的检查 section naming OR-002, OR-003, OR-005, OR-008 and OR-009",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "a59bb14ccac3a1ee4ca70f862882e41dd6dbf6bfffb96785c0b9c3f34cc1ff3d",
+    "image_bytes": 102298
   }
 ]

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-hero-en-light.webp" width="100%" alt="dsh-origin-rvc-check: the plugin name and two value lines on the left; on the right an RVC balance — left pan FOB − VNM = 400 − 180 = 220, right pan declared RVC × FOB = 70% × 400 = 280, a 15.00 percentage-point gap above the 0.50 tolerance; below it the OR-002 finding strip and issues[] 1 / skipped[] 2, with the verdict left to the reviewer">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png" width="100%" alt="dsh-origin-rvc-check real tool-result card: the origin_rvc_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>origin_rvc_check</code> tool result — the absolute path of the shipped origin/RVC material JSON as input and the tool's genuine Markdown check report as output (OR-001 warn: [field agreement] the material header lacks agreement; OR-002, OR-003, OR-005, OR-008 and OR-009 are listed as not run with their reasons). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-origin-rvc-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -337,6 +336,8 @@ node ../scripts/sync-shared.mjs dsh-origin-rvc-check   # refresh src/shared from
 ```
 
 The plugin is **data-driven**: `src/model.ts` declares the register shape, the shared kit supplies the reader and the check engine, and the rule pack declares every check. The last command copies the shared kit from `../_shared` into `src/shared/`; re-run it after every shared-kit change.
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow) and are safe to re-run. This plugin has no UI, so the hero is a Pillow-drawn RVC balance (zh/en × light/dark, four files) and the structure figure is a hand-written SVG calculation workbench (light and dark versions).
 
