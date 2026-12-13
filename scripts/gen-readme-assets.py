@@ -13,7 +13,7 @@ Two figures, both read off the shipped material rather than a generic template:
 
   flow 1100x660 (hand-written SVG, 2 files: light/dark)
       A calculation workbench, not a row of boxes: the rule pack sits above the
-      bench with all seven rules and their run status; the left card is the
+      bench with all nine rules and their run status; the left card is the
       read-only register after parseMaterial; the centre card is the formula
       gate (netValue / FOB x 100 = 55.00 against the declared 70.00) drawn as a
       0-100 ruler; the right card is the load-time severity staircase
@@ -28,11 +28,14 @@ imagination:
       netValue 220, rvc 70.00, origin 日本, criteria RVC, description
       某型电子元件.
   rules/origin-rvc-check.yaml
-      OR-001..OR-007 check kinds, fields, severities; threshold 0 and
-      values [] ship unset, so OR-003 / OR-005 report themselves in skipped.
+      OR-001..OR-009 check kinds, fields, severities; threshold 0 and
+      values [] ship unset, so OR-003 / OR-005 report themselves in skipped,
+      and OR-008 / OR-009 report themselves in skipped because the OR-002
+      fixture has no originating-material row and no declaration period.
   a real run of lib/index.mjs against that fixture
       issues[] 1: OR-002 warn, row 1 field rvc, "填报 70 ... 应为 55";
-      skipped[] 2: OR-003 threshold, OR-005 values.
+      skipped[] 4: OR-003 threshold, OR-005 values, OR-008 no originating
+      row, OR-009 missing declaration period.
 
 Run once:  python scripts/gen-readme-assets.py
 Requires:  Pillow + Windows fonts msyh.ttc / msyhbd.ttc / consola.ttf.
@@ -420,6 +423,8 @@ RULES = [
     ("OR-005", "info", "enum · criteria · values [ ]", "skip"),
     ("OR-006", "warn", "unique · itemNo", "ok"),
     ("OR-007", "warn", "containsAny · description", "ok"),
+    ("OR-008", "warn", "conditionalPresence · declarationNo", "skip"),
+    ("OR-009", "warn", "fieldComparison · declarationValidUntil", "skip"),
 ]
 
 
@@ -505,11 +510,11 @@ def flow_svg(skin: str) -> str:
     E.append(stext(44, 54, "dsh-origin-rvc-check", 28, s["text"], mono=True,
                    bold=True))
     check_svg("dsh-origin-rvc-check", 28, 600, True, True, "title")
-    sub = "origin_rvc_check：一份台账 × 一条算式 × 七条规则；差异回到行号与栏名。"
+    sub = "origin_rvc_check：一份台账 × 一条算式 × 九条规则；差异回到行号与栏名。"
     check_svg(sub, 15, 760, False, False, "subtitle")
     E.append(stext(44, 82, sub, 15, s["sub"]))
 
-    lab1 = "rules 2026.1 · 7 条"
+    lab1 = "rules 2026.1 · 9 条"
     w1 = svg_measure(lab1, 11.5, False, True) + 20
     lab2 = "read-only"
     w2 = svg_measure(lab2, 11, True, True) + 20
@@ -528,31 +533,32 @@ def flow_svg(skin: str) -> str:
     p = "rules/origin-rvc-check.yaml · 2026.1"
     check_svg(p, 12, 360, True, False, "rules path")
     E.append(stext(258, 128, p, 12, s["sub"], mono=True))
-    chip_body, _cw = scallout(936, 112, "7 条 · 固定版本", 11, s["accent"],
+    chip_body, _cw = scallout(936, 112, "9 条 · 固定版本", 11, s["accent"],
                               s["pill"])
     E.append(chip_body)
 
-    plates = [(60, 144), (310, 144), (560, 144), (810, 144),
-              (60, 188), (310, 188), (560, 188)]
+    # Nine rules in a 3x3 grid: id + severity on the first line, the check kind
+    # and field on the second, the run-status dot on the trailing edge.
     for idx, (rule, sev, desc, status) in enumerate(RULES):
-        x, y = plates[idx]
+        x = 60 + (idx % 3) * 332
+        y = 140 + (idx // 3) * 34
         edge = s["amber"] if status == "issue" else s["edge"]
         sw = 1.6 if status == "issue" else 1.1
         dash = "5 4" if status == "skip" else None
-        E.append(srect(x, y, 238, 38, 10, s["band"], edge, sw, dash=dash))
-        check_svg(rule, 13.5, 70, True, True, "rule id")
-        E.append(stext(x + 12, y + 17, rule, 13.5, s["text"], mono=True,
+        E.append(srect(x, y, 318, 28, 9, s["band"], edge, sw, dash=dash))
+        check_svg(rule, 12.5, 62, True, True, "rule id")
+        E.append(stext(x + 12, y + 14, rule, 12.5, s["text"], mono=True,
                        bold=True))
         sev_fg = s["accent"] if sev == "warn" else s["faint"]
-        E.append(scallout(x + 70, y + 5, sev, 11, sev_fg, s["panel"])[0])
-        check_svg(desc, 11, 212, True, False, "rule desc")
-        E.append(stext(x + 12, y + 33, desc, 11, s["sub"], mono=True))
+        E.append(scallout(x + 72, y + 3, sev, 10.5, sev_fg, s["panel"])[0])
+        check_svg(desc, 9.5, 288, True, False, "rule desc")
+        E.append(stext(x + 12, y + 24.5, desc, 9.5, s["sub"], mono=True))
         if status == "skip":
-            E.append(f'<circle cx="{x + 222}" cy="{y + 19}" r="5" fill="none" '
+            E.append(f'<circle cx="{x + 300}" cy="{y + 14}" r="4.5" fill="none" '
                      f'stroke="{s["faint"]}" stroke-width="1.6"/>')
         else:
             fill = s["accent2"] if status == "ok" else s["amber"]
-            E.append(f'<circle cx="{x + 222}" cy="{y + 19}" r="5" '
+            E.append(f'<circle cx="{x + 300}" cy="{y + 14}" r="4.5" '
                      f'fill="{fill}"/>')
 
     # ---- ledger -------------------------------------------------------------
@@ -696,15 +702,15 @@ def flow_svg(skin: str) -> str:
                    shadow=True))
     check_svg("skipped[]", 14.5, 120, False, True, "skipped title")
     E.append(stext(578, 546, "skipped[]", 14.5, s["sub"], bold=True))
-    E.append(scallout(986, 532, "2 条", 11, s["sub"], s["band"])[0])
-    check_svg("OR-003 · threshold 未配置（0）", 13, 456, True, False,
-              "skipped entry")
-    check_svg("OR-005 · values 未配置（[]）", 13, 456, True, False,
-              "skipped entry")
-    E.append(stext(578, 570, "OR-003 · threshold 未配置（0）", 13, s["text"],
-                   mono=True))
-    E.append(stext(578, 590, "OR-005 · values 未配置（[]）", 13, s["text"],
-                   mono=True))
+    E.append(scallout(986, 532, "4 条", 11, s["sub"], s["band"])[0])
+    skipped_entries = ["OR-003 · threshold 未配置（0）",
+                       "OR-005 · values 未配置（[]）",
+                       "OR-008 · 无原产料件行（不适用）",
+                       "OR-009 · 缺声明有效期（不适用）"]
+    for idx, entry in enumerate(skipped_entries):
+        check_svg(entry, 11.5, 230, True, False, "skipped entry")
+        E.append(stext(578 + (idx % 2) * 242, 572 + (idx // 2) * 18, entry,
+                       11.5, s["text"], mono=True))
     E.append(stext(578, 608, "空 issues ≠ 没问题：两条通道一起读", 11,
                    s["faint"]))
 

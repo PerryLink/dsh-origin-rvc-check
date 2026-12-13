@@ -7,7 +7,7 @@
 
 # dsh-origin-rvc-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -44,7 +44,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check structure: the 2026.1 rule pack with seven rules (OR-001…OR-007) and their run status; the left card is the read-only register (RCEP, FOB 400, row 1 declared RVC 70.00); the centre formula gate recomputes netValue ÷ FOB × 100 = 55.00, a 15.00 gap over the 0.50 tolerance, while threshold 0 leaves OR-003 in skipped; the right card is the load-time severity staircase (derived-from-principle ≤ warn); the bottom band is issues[] 1 and skipped[] 2 (OR-003 threshold, OR-005 vocabulary unset), with the verdict left to the reviewer">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check structure: the 2026.1 rule pack with nine rules (OR-001…OR-009) and their run status; the left card is the read-only register (RCEP, FOB 400, row 1 declared RVC 70.00); the centre formula gate recomputes netValue ÷ FOB × 100 = 55.00, a 15.00 gap over the 0.50 tolerance, while threshold 0 leaves OR-003 in skipped; the right card is the load-time severity staircase (derived-from-principle ≤ warn); the bottom band is issues[] 1 and skipped[] 4 (OR-003 threshold, OR-005 vocabulary unset, OR-008 no originating-material row, OR-009 declaration period missing), with the verdict left to the reviewer">
 </picture>
 
 ## Three-step setup
@@ -94,7 +94,7 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 The plugin registers the `origin_rvc_check` tool: it reads one origin register (agreement header plus one row per material), applies a versioned rule pack, and returns a structured report.
 
-- **The rule pack is data** — all seven checks live in `rules/origin-rvc-check.yaml`, so swapping rules needs no code change; the pack is validated on load, not trusted.
+- **The rule pack is data** — all nine checks live in `rules/origin-rvc-check.yaml`, so swapping rules needs no code change; the pack is validated on load, not trusted.
 - **The register's own arithmetic only** — RVC is recomputed from the build-down definition and compared row by row with the declared figure; the plugin does not decide whether that RVC is enough to earn origin, nor whether the calculation convention is correct.
 - **Severity follows the evidence** — a rule resting on a principle-derived clause (`derived-from-principle`) is capped at `warn`; an institution-configured threshold (`institutional-configuration`) is capped at `info`; neither may ever be marked `error` (a test asserts this).
 - **An empty list is never "no problems"** — every check that could not run reports itself in `skipped` with its reason; a rule whose threshold or vocabulary is unset reports itself in `skipped` rather than passing silently.
@@ -102,7 +102,7 @@ The plugin registers the `origin_rvc_check` tool: it reads one origin register (
 - **Citations must be verbatim** — every rule carries document, number, clause, excerpt and source; when an excerpt under eight characters or the exact text could not be obtained, the excerpt says so and the rule is marked `derived-from-principle` — a paraphrase is never dressed up as a quotation.
 
 ```text
-origin register (agreement · product · material rows) ──origin_rvc_check──▶ rule pack OR-001…OR-007 ──▶ report (findings + skipped)
+origin register (agreement · product · material rows) ──origin_rvc_check──▶ rule pack OR-001…OR-009 ──▶ report (findings + skipped)
         ▲                                                                                                        │
         └─────────────────────────────────────── the original is never modified ───────────────────────────────┘
 ```
@@ -118,6 +118,8 @@ origin register (agreement · product · material rows) ──origin_rvc_check�
 | `OR-005` | the criterion comes from your vocabulary (off by default) | info | local |
 | `OR-006` | material numbers are unique | warn | principle |
 | `OR-007` | the description holds no unreplaced placeholder | warn | principle |
+| `OR-008` | every material recorded as originating cites its supplier declaration | warn | principle |
+| `OR-009` | the supplier declaration was still valid on the declaration date | warn | principle |
 
 ### Examples
 
@@ -223,7 +225,7 @@ This rule pack cites no public standard: the verification pass obtained no verba
 
 | Document | Number | Cited by rules |
 |---|---|---|
-| Rules of origin of the free trade agreements (agreement text, not obtained in this pass) | current agreement version, not verified in this pass | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007 |
+| Rules of origin of the free trade agreements (agreement text, not obtained in this pass) | current agreement version, not verified in this pass | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007, OR-008, OR-009 |
 
 **Boundary:** this plugin checks an **origin determination register** for arithmetic — that the agreement and product are
 declared, that regional value content equals (FOB − non-originating value) ÷ FOB × 100, that RVC meets the
@@ -289,7 +291,7 @@ The boundaries confirmed by the verification pass, and the conclusions it delibe
 - **It does not issue findings of fact.** It lists only the differences it can point to inside the material, together with the basis it cites; it does not decide compliance, assign liability, or replace the reviewer. It does not decide whether goods qualify as originating, are eligible for a preferential rate, have a valid origin declaration, or whether origin circumvention occurred. The conclusion stays with origin and customs professionals.
 - **It does not go online, call a model, or upload the material.** All checking happens locally (pure ESM, no network requests, no telemetry); the material never leaves your machine.
 - **It does not modify the source material.** The tool only reads the text you hand it; the original is never written, moved, or overwritten.
-- **Its rules cover only the clauses declared in the rule pack.** This pack implements 7 rules, OR-001–OR-007; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. It checks arithmetic only, against the FOB, non-originating material value, and threshold the register states; it does not determine customs value, examine certificates of origin, or decide whether an agreement applies.
+- **Its rules cover only the clauses declared in the rule pack.** This pack implements 9 rules, OR-001–OR-009; anything the rules do not cover is not judged, a clean result is not proof of absence, and every check that could not run is listed in `skipped` with its reason. It checks arithmetic only, against the FOB, non-originating material value, and threshold the register states; it does not determine customs value, examine certificates of origin, or decide whether an agreement applies.
 - **It accepts JSON/YAML input only.** It does not parse Excel, Word, PDF, or scanned pages, and does no OCR; convert Excel to JSON/YAML first. Input it cannot parse is reported as such, never guessed at.
 - **It does not promise to replace professional judgement.** An empty `issues` list is not a pass; read `issues` together with `skipped`, then apply the judgement of origin and customs professionals.
 

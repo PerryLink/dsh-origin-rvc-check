@@ -7,7 +7,7 @@
 
 # dsh-origin-rvc-check
 
-Versión actual `0.2.20`.
+Versión actual `0.2.21`.
 
 **Verifique línea por línea la aritmética del RVC y los campos declarados de un registro de determinación de origen — y reciba una lista de qué es inconsistente, dónde y qué corregir.**
 
@@ -44,7 +44,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check estructura: arriba el paquete de reglas 2026.1 con siete reglas (OR-001…OR-007) y su estado de ejecución; a la izquierda el registro de solo lectura (RCEP, FOB 400, fila 1 con RVC declarado 70.00); en el centro la puerta de la fórmula recalcula netValue ÷ FOB × 100 = 55.00, una diferencia de 15.00 sobre la tolerancia de 0.50, mientras que el umbral 0 deja OR-003 en skipped; a la derecha la escalera de topes de gravedad según la base (derived-from-principle ≤ warn); abajo las dos vías issues[] 1 y skipped[] 2 (OR-003 umbral, OR-005 vocabulario sin configurar), con el veredicto en manos del revisor">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check estructura: arriba el paquete de reglas 2026.1 con nueve reglas (OR-001…OR-009) y su estado de ejecución; a la izquierda el registro de solo lectura (RCEP, FOB 400, fila 1 con RVC declarado 70.00); en el centro la puerta de la fórmula recalcula netValue ÷ FOB × 100 = 55.00, una diferencia de 15.00 sobre la tolerancia de 0.50, mientras que el umbral 0 deja OR-003 en skipped; a la derecha la escalera de topes de gravedad según la base (derived-from-principle ≤ warn); abajo las dos vías issues[] 1 y skipped[] 4 (OR-003 umbral, OR-005 vocabulario sin configurar, OR-008 sin fila de material originario, OR-009 falta el periodo de declaración), con el veredicto en manos del revisor">
 </picture>
 
 ![dsh-origin-rvc-check: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-demo.gif)
@@ -98,7 +98,7 @@ Todos los plugins de PerryLink pueden explorarse en el mercado integrado de DSH 
 
 El plugin registra la herramienta `origin_rvc_check`: lee un registro de origen (cabecera del acuerdo más una fila por material), aplica un paquete de reglas versionado y devuelve un informe estructurado.
 
-- **El paquete de reglas es dato** — las siete comprobaciones viven en `rules/origin-rvc-check.yaml`, así que cambiar las reglas no toca el código; el paquete se valida al cargar, no se da por bueno.
+- **El paquete de reglas es dato** — las nueve comprobaciones viven en `rules/origin-rvc-check.yaml`, así que cambiar las reglas no toca el código; el paquete se valida al cargar, no se da por bueno.
 - **Solo la aritmética del propio registro** — el RVC se recalcula con la fórmula de deducción y se compara fila a fila con el valor declarado; el plugin no decide si ese RVC basta para obtener origen ni si la convención de cálculo es la correcta.
 - **La gravedad sigue a la evidencia** — una regla basada en un principio (`derived-from-principle`) queda limitada a `warn`; un umbral configurado por la institución (`institutional-configuration`) queda limitado a `info`; ninguna puede marcarse `error` (hay una prueba que lo afirma).
 - **Una lista vacía nunca es «no hay problemas»** — toda comprobación que no pudo ejecutarse se informa en `skipped` con su motivo; una regla cuyo umbral o vocabulario no está configurado se informa en `skipped` en lugar de pasar en silencio.
@@ -106,7 +106,7 @@ El plugin registra la herramienta `origin_rvc_check`: lee un registro de origen 
 - **Las citas deben ser literales** — cada regla lleva documento, número, cláusula, extracto y fuente; cuando el extracto tiene menos de ocho caracteres o el texto exacto no se obtuvo, el extracto lo dice y la regla se marca `derived-from-principle`: nunca se disfraza una paráfrasis de cita.
 
 ```text
-registro de origen (acuerdo · producto · filas de material) ──origin_rvc_check──▶ paquete OR-001…OR-007 ──▶ informe (findings + skipped)
+registro de origen (acuerdo · producto · filas de material) ──origin_rvc_check──▶ paquete OR-001…OR-009 ──▶ informe (findings + skipped)
         ▲                                                                                                          │
         └──────────────────────────────────── el original nunca se modifica ──────────────────────────────────────┘
 ```
@@ -122,6 +122,8 @@ registro de origen (acuerdo · producto · filas de material) ──origin_rvc_c
 | `OR-005` | el criterio procede de su vocabulario (desactivada por defecto) | info | local |
 | `OR-006` | los números de material no se repiten | warn | principio |
 | `OR-007` | la descripción no contiene marcadores sin sustituir | warn | principio |
+| `OR-008` | todo material registrado como originario cita la declaración de su proveedor | warn | principio |
+| `OR-009` | la declaración del proveedor seguía vigente en la fecha de declaración | warn | principio |
 
 ### Ejemplos
 
@@ -223,7 +225,7 @@ Este paquete de reglas no cita ninguna norma pública: la verificación no obtuv
 
 | Documento | Número | Reglas que lo citan |
 |---|---|---|
-| 各自由贸易协定原产地规则（协定文本，本次未取得） | 现行协定版本本次未核实 | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007 |
+| 各自由贸易协定原产地规则（协定文本，本次未取得） | 现行协定版本本次未核实 | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007, OR-008, OR-009 |
 
 **Límite:** este plugin comprueba la aritmética de un **registro de determinación de origen** (原产地判定台账) —que se declaren el acuerdo y el producto, que el contenido de valor regional sea igual a (FOB − valor no originario) ÷ FOB × 100, que el RVC alcance el umbral configurado, que cada material indique su origen, que el criterio de origen proceda del vocabulario de su acuerdo, que los números de material no se repitan y que no quede ningún marcador. **No** decide si las mercancías califican como originarias, si se aplica un tipo preferencial, si una declaración de origen es válida ni si hubo elusión de origen.
 
@@ -268,7 +270,7 @@ Los límites verificados y las conclusiones deliberadamente **no** afirmadas est
 - **No emite juicios de hecho.** Solo enumera las divergencias que puede señalar dentro del material y la base que cita; no dicta cumplimiento, no atribuye responsabilidad ni sustituye al revisor. No decide si las mercancías cumplen el origen, si pueden acogerse a un tipo preferencial, si la declaración de origen es válida o si ha habido elusión de origen. La conclusión queda en manos de profesionales de origen y aduanas.
 - **No se conecta a la red, no llama a ningún modelo ni sube el material.** Toda la comprobación ocurre en local (ESM puro, sin peticiones de red ni telemetría); el material no sale de su máquina.
 - **No modifica el material original.** La herramienta solo lee el texto que usted entrega; el original nunca se escribe, se mueve ni se sobrescribe.
-- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 7 reglas, OR-001–OR-007; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. Solo comprueba la aritmética con el FOB, el valor de materiales no originarios y el umbral que el registro declara; no determina el valor en aduana, no examina certificados de origen ni decide si un acuerdo es aplicable.
+- **Sus reglas solo cubren las cláusulas declaradas en el paquete de reglas.** Este paquete implementa 9 reglas, OR-001–OR-009; lo que las reglas no cubren no se juzga, un resultado limpio no demuestra ausencia y cada comprobación que no pudo ejecutarse se lista en `skipped` con su motivo. Solo comprueba la aritmética con el FOB, el valor de materiales no originarios y el umbral que el registro declara; no determina el valor en aduana, no examina certificados de origen ni decide si un acuerdo es aplicable.
 - **Solo acepta entradas JSON/YAML.** No analiza Excel, Word, PDF ni páginas escaneadas, y no hace OCR; convierta antes el Excel a JSON/YAML. Lo que no puede analizar lo informa como tal, nunca lo adivina.
 - **No promete sustituir el juicio profesional.** Una lista `issues` vacía no equivale a aprobado; lea `issues` junto con `skipped` y aplique el juicio de profesionales de origen y aduanas.
 

@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-13
+
+### Added
+
+- `OR-008`: a material row recorded as originating (`是否原产` = 是/Y/yes/原产) must cite the supplier declaration that supports it (new column `供应商声明编号` / `declarationNo`). Checks presence only; it does not judge whether the declaration is genuine or covers the item.
+- `OR-009`: when a row gives both `声明有效期至` (`declarationValidUntil`) and `申报日期`, the declaration must still be valid on the declaration date. Compares the two dates only; it does not judge the validity period against the agreement's limit.
+- Paired fixtures for both rules; rule tables in all five READMEs; `AGENTS.md` rule count; the `flow-v5` structure diagrams (dark/light) regenerated to cover the nine-rule pack and the two additional `skipped` entries; the quickstart sample golden/log refreshed against the new pack.
+
 ## [0.2.20] - 2026-12-13
 
 ### Changed
@@ -127,5 +135,4 @@
 - Five-language READMEs hold the same section count and the same configuration keys.
 - Rule pack: 7 rules across OR-001..OR-007.
 - Licensed Apache-2.0.
-
 

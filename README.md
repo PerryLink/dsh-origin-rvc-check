@@ -7,7 +7,7 @@
 
 # dsh-origin-rvc-check
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **逐行核对原产地判定台账的区域价值成分算术与申报口径——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -48,7 +48,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check 结构图：上方规则包 2026.1 的七条规则（OR-001…OR-007）与执行状态；左栏为只读台账，表头 RCEP / FOB 400，行内区域价值成分填报 70.00；中栏算式闸门按净价值 ÷ FOB × 100 重算得 55.00，Δ 15.00 超过容差 0.50，门槛 0 未配置故 OR-003 进 skipped；右栏是加载期依据封顶阶梯（derived-from-principle ≤ warn）；底部 issues[] 1 条与 skipped[] 2 条（OR-003 门槛、OR-005 词表未配置），结论留给审核人">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-origin-rvc-check/main/docs/assets/dsh-origin-rvc-check-flow-v5-light.svg" width="100%" alt="dsh-origin-rvc-check 结构图：上方规则包 2026.1 的九条规则（OR-001…OR-009）与执行状态；左栏为只读台账，表头 RCEP / FOB 400，行内区域价值成分填报 70.00；中栏算式闸门按净价值 ÷ FOB × 100 重算得 55.00，Δ 15.00 超过容差 0.50，门槛 0 未配置故 OR-003 进 skipped；右栏是加载期依据封顶阶梯（derived-from-principle ≤ warn）；底部 issues[] 1 条与 skipped[] 4 条（OR-003 门槛、OR-005 词表未配置、OR-008 无原产料件行、OR-009 缺声明有效期），结论留给审核人">
 </picture>
 
 ## 三步上手
@@ -98,7 +98,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 
 本插件注册 `origin_rvc_check` 工具：读入一份原产地判定台账（协定表头 + 每种料件一行），套用带版本的规则包，返回一份结构化报告。
 
-- **规则包即数据** —— 7 条检查全部在 `rules/origin-rvc-check.yaml` 里，换规则不动代码；规则包在加载期校验，而非被信任。
+- **规则包即数据** —— 9 条检查全部在 `rules/origin-rvc-check.yaml` 里，换规则不动代码；规则包在加载期校验，而非被信任。
 - **只做台账自身的算术** —— RVC 按扣减法定义式重算，与填报值逐行比对；它不判断该 RVC 是否足以取得原产资格，也不判断计算口径是否正确。
 - **严重级跟着依据走** —— 依据为原则性条款（`derived-from-principle`）的规则封顶 `warn`；依据为本机构配置（`institutional-configuration`）的阈值封顶 `info`；绝不会把原则或本地配置标成 `error`（有测试断言）。
 - **空清单不等于没问题** —— 每一项无法执行的检查都会在 `skipped` 里自报原因；门槛或标准词表未配置的规则自报 `skipped`，而不是静默通过。
@@ -106,7 +106,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 - **引文必须逐字** —— 每条规则带文件名、文号、条款号、逐字摘录与来源链接；摘录不足八个字符或无法取得原文时，在摘录里明说并把规则标记为 `derived-from-principle`，绝不把转述包装成引文。
 
 ```text
-原产地判定台账（协定 · 产品 · 料件行）──origin_rvc_check──▶ 规则包 OR-001…OR-007 ──▶ 报告（findings + skipped）
+原产地判定台账（协定 · 产品 · 料件行）──origin_rvc_check──▶ 规则包 OR-001…OR-009 ──▶ 报告（findings + skipped）
         ▲                                                                                   │
         └──────────────────────────────── 原件永不修改 ────────────────────────────────────┘
 ```
@@ -122,6 +122,8 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 | `OR-005` | 原产地标准出自你的词表（默认关闭） | info | 本机构配置 |
 | `OR-006` | 料件序号唯一 | warn | 原则性条款 |
 | `OR-007` | 品名不含未替换占位符 | warn | 原则性条款 |
+| `OR-008` | 记为原产的料件注明供应商声明编号 | warn | 原则性条款 |
+| `OR-009` | 供应商声明有效期覆盖申报日期 | warn | 原则性条款 |
 
 ### 示例
 
@@ -223,7 +225,7 @@ dsh plugin --profile <name> add dsh-origin-rvc-check
 
 | 文件 | 文号 | 引用它的规则 |
 |---|---|---|
-| 各自由贸易协定原产地规则（协定文本，本次未取得） | 现行协定版本本次未核实 | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007 |
+| 各自由贸易协定原产地规则（协定文本，本次未取得） | 现行协定版本本次未核实 | OR-001, OR-002, OR-003, OR-004, OR-005, OR-006, OR-007, OR-008, OR-009 |
 
 **边界：** 本插件核对一份**原产地判定台账**的算术——是否声明协定与产品，区域价值成分是否等于（FOB − 非原产材料价值）÷ FOB × 100，RVC 是否达到你配置的门槛，每种材料是否写明其原产地，原产地标准是否取自你所适用协定的取值口径，材料编号是否唯一，以及是否残留占位符。它**不**判定货物是否具备原产资格、是否适用优惠税率、原产地声明是否有效，也不判定是否发生原产地规避。
 
@@ -268,7 +270,7 @@ rows:
 - **不下定性结论。** 它只列出材料内部能逐条指认的差异与所引依据，不判合规、不认定责任、不替代审核人。它不判定货物是否具备原产资格、是否适用优惠税率、原产地声明是否有效，也不判定是否发生原产地规避。结论交给原产地与关务专业人员。
 - **不联网、不调用模型、不上传材料。** 核对全部在本机完成（纯 ESM，无网络请求、无遥测），材料不离开本机。
 - **不修改原始材料。** 工具只读你交出的文本；原件自始至终不被写入、移动或覆盖。
-- **规则只覆盖规则包里声明的条款。** 本包实现 OR-001 至 OR-007 共 7 条规则；规则未覆盖的事项不予判断，没命中不等于没有差异，未能执行的检查逐条写入 `skipped` 并写明原因。只按台账自己写的 FOB、非原产材料价值与你配置的门槛做算术核对；不核定完税价格、不查原产地证书、不判断协定是否适用。
+- **规则只覆盖规则包里声明的条款。** 本包实现 OR-001 至 OR-009 共 9 条规则；规则未覆盖的事项不予判断，没命中不等于没有差异，未能执行的检查逐条写入 `skipped` 并写明原因。只按台账自己写的 FOB、非原产材料价值与你配置的门槛做算术核对；不核定完税价格、不查原产地证书、不判断协定是否适用。
 - **输入只认 JSON/YAML。** 不解析 Excel、Word、PDF 或扫描件，也不做 OCR；Excel 需先转成 JSON/YAML。无法解析的输入会如实报错，不会被猜测补齐。
 - **不承诺替代专业判断。** `issues` 为空不代表材料没有问题；请把 `issues` 与 `skipped` 一起读完，再结合原产地与关务专业人员的判断。
 
