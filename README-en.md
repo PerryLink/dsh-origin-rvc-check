@@ -162,6 +162,8 @@ Output:
 | The same item number appears on two rows. | `OR-006` reports a repeated item number (itemNo), comparing the values with whitespace ignored. A duplicate double-counts the non-originating material value and therefore corrupts the RVC — this is the kind of defect that leads straight to a wrong conclusion. It reports the repetition; which of the two rows is wrong is not something it decides. |
 | The description column still reads a template placeholder. | `OR-007` reports a row whose description contains any of the pack's `terms` — 【, 】, `{{`, `}}`, XXX, xxx, TBD, todo, and the Chinese to-fill / to-supplement / example words (the exact list is in `rules/origin-rvc-check.yaml`). A register copied from a template looks as if the materials had been counted, and the RVC then rests on a list of materials that does not exist. Only the listed terms are looked for, so a placeholder nobody listed passes; `terms` follows your own template. |
 
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
+
 ## Configuration
 
 All tunables live in the Schemastery schema of `src/config.ts`, so they can be changed from `cordis.yml` without editing code; per-rule thresholds live in the rule pack under `rules/`.
@@ -298,7 +300,7 @@ The boundaries confirmed by the verification pass, and the conclusions it delibe
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a full directory use `ptc` |

@@ -45,7 +45,7 @@ const COLUMNS = {
    * that the register cites that evidence and that it covered the declaration date.
    */
   declarationNo: ['供应商声明编号', '供应商原产地声明', '声明编号', 'supplierDeclarationNo', 'declarationNo'],
-  declarationValidUntil: ['声明有效期至', '声明截止日期', 'declarationValidUntil'],
+  declarationValidUntil: ['声明有效期至', '供应商声明有效期至', '声明截止日期', 'declarationValidUntil'],
   declaredAt: ['申报日期', '日期', 'declaredAt'],
   note: ['备注', '说明', 'note', 'remark'],
 } as const
