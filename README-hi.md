@@ -6,18 +6,18 @@
 
 # dsh-origin-rvc-check
 
-वर्तमान संस्करण `0.2.23`।
+वर्तमान संस्करण `0.2.24`।
 
 **उद्गम-निर्धारण रजिस्टर के RVC अंकगणित और घोषित क्षेत्रों की पंक्ति-दर-पंक्ति जाँच करें — और पाएँ कि क्या असंगत है, कहाँ है और क्या सुधारना है।**
 
 उद्गम-प्रमाणपत्र और सीमा-शुल्क कर्मियों के लिए DeepSeek Harness जाँच प्लगइन: नियम-पैक कोई उद्धरण नहीं गढ़ता, केवल वे अंतर सूचीबद्ध करता है जो रजिस्टर स्वयं यांत्रिक रूप से तय कर सकता है, कोई अनुपालन निर्णय नहीं देता, कोई दायित्व नहीं ठहराता, और मूल दस्तावेज़ कभी नहीं बदलता।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-origin-rvc-check?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-origin-rvc-check)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-origin-rvc-check/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-origin-rvc-check/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?style=flat-square&labelColor=2B3245)](#संगतता)
