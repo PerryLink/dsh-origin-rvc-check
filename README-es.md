@@ -6,7 +6,7 @@
 
 # dsh-origin-rvc-check
 
-Versión actual `0.2.24`.
+Versión actual `0.2.25`.
 
 **Verifique línea por línea la aritmética del RVC y los campos declarados de un registro de determinación de origen — y reciba una lista de qué es inconsistente, dónde y qué corregir.**
 
