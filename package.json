@@ -1,7 +1,7 @@
 {
   "name": "dsh-origin-rvc-check",
   "version": "0.2.26",
-  "description": "原产地区域价值成分核对（按 RVC 定义式与门槛核对原产地判定自洽，仅提示差异，不作出定性结论）",
+  "description": "面向原产地证申领与关务人员的 DeepSeek Harness 纯本地核查插件：按扣减法定义式与自定义协定口径核对原产地判定台账的 RVC 算术、原产国、标准词表、料件唯一性与供应商声明有效期，输出逐行差异清单。",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -26,6 +26,7 @@
     "rules",
     "CHANGELOG.md",
     "SECURITY.md",
+    "docs/*.md",
     "docs/assets/quickstart.png",
     "docs/assets/dsh-origin-rvc-check-tool-card-2026-12-13.png",
     "samples",
@@ -67,11 +68,13 @@
   },
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
-    "cordis",
-    "origin",
-    "rvc"
+    "rules-of-origin",
+    "rvc",
+    "fta-compliance",
+    "customs-audit",
+    "checker",
+    "offline"
   ],
   "author": {
     "name": "PerryLink"
