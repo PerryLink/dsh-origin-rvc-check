@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Origin RVC check",
-    "description": "Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix."
+    "description": "Check an origin determination register line by line — RVC arithmetic and declaration fields — and get back a list of what is inconsistent, where, and what to fix.",
+    "detail": "docs/MARKET-en.md"
   }
 }
